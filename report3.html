@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>言語学の単語一覧メモ | Lexicon Garden</title>
+  <meta name="description" content="言語学の用語をまとめた単語帳。音韻論・形態論・統語論・意味論・語用論など。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --deep:    #1A3D28;
+      --jungle:  #22573A;
+      --vine:    #2D7A4F;
+      --leaf:    #4CAF72;
+      --mist:    #EFF7EC;
+      --banana:  #F7B731;
+      --orchid:  #E84393;
+      --bark:    #0F2619;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--deep);
+      color: var(--mist);
+      font-family: 'Nunito', 'Noto Sans JP', sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    a { color: var(--banana); text-decoration: none; transition: color 0.2s; }
+    a:hover { color: var(--orchid); }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--bark);
+      border-bottom: 4px solid var(--banana);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0 1.5rem;
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--banana);
+      letter-spacing: 0.04em;
+    }
+    .nav-logo span { color: var(--orchid); }
+    nav ul { display: flex; gap: 1.5rem; list-style: none; }
+    nav ul a {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--mist);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    nav ul a:hover { color: var(--banana); }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      background: var(--jungle);
+      border-bottom: 5px solid var(--banana);
+      padding: 3rem 1.5rem 2.5rem;
+    }
+    .page-header-inner { max-width: 960px; margin: 0 auto; }
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 900;
+      color: var(--banana);
+      text-shadow: 2px 3px 0 var(--bark);
+      margin-bottom: 0.5rem;
+    }
+    .page-header p { font-size: 0.95rem; opacity: 0.8; }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    /* ── 辞書グリッド ── */
+    .dict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .dict-card {
+      background: linear-gradient(135deg, rgba(34,87,58,0.55), rgba(15,38,25,0.45));
+      border: 1px solid rgba(76,175,114,0.28);
+      border-radius: 4px;
+      padding: 0.9rem 1rem;
+      position: relative;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .dict-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--leaf), transparent);
+      border-radius: 4px 0 0 4px;
+    }
+    .dict-card:hover {
+      border-color: rgba(247,183,49,0.5);
+      transform: translateY(-2px);
+    }
+
+    .dict-word {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--banana);
+      margin-bottom: 0.3rem;
+    }
+    .dict-meaning {
+      font-size: 0.85rem;
+      color: var(--mist);
+      opacity: 0.85;
+      line-height: 1.55;
+    }
+
+    /* ── BACK ── */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--leaf);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 2.5rem;
+      padding: 0.5rem 1rem;
+      border: 1px solid rgba(247,183,49,0.2);
+      border-radius: 3px;
+      transition: all 0.2s;
+    }
+    .back-link:hover {
+      color: var(--banana);
+      border-color: rgba(247,183,49,0.5);
+      background: rgba(247,183,49,0.05);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bark);
+      border-top: 3px solid var(--vine);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--mist);
+      opacity: 0.7;
+    }
+    footer p + p { margin-top: 0.4rem; }
+
+    @media (max-width: 560px) {
+      .dict-grid { grid-template-columns: 1fr; }
+      nav ul { gap: 0.9rem; }
+      nav ul a { font-size: 0.78rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Lexicon<span>Garden</span></a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="column.html">Column</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <h1>📝 言語学の単語一覧メモ</h1>
+      <p>言語学の用語をまとめた単語帳。</p>
+    </div>
+  </div>
+
+  <main>
+    <div class="dict-grid">
+
+      <div class="dict-card">
+        <div class="dict-word">音声学</div>
+        <div class="dict-meaning">言語音を物理的・生理的な面から研究する分野</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">音韻論</div>
+        <div class="dict-meaning">言語音が体系の中でどう働くかを研究する分野</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">音素</div>
+        <div class="dict-meaning">意味を区別する最小の音の単位</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">異音</div>
+        <div class="dict-meaning">同じ音素に属する、環境によって変わる実際の音</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">最小対立（ミニマルペア）</div>
+        <div class="dict-meaning">1つの音だけが違い、意味が変わる2語のペア</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">調音点</div>
+        <div class="dict-meaning">音を出すときに口の中で狭めや閉鎖を作る位置</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">調音法</div>
+        <div class="dict-meaning">空気の流れをどう妨げて音を出すかの方法</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">有声音／無声音</div>
+        <div class="dict-meaning">声帯が振動する音／振動しない音</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">アクセント</div>
+        <div class="dict-meaning">語の中で高さや強さが際立つ位置の決まり</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">形態論</div>
+        <div class="dict-meaning">語の内部構造と語の作られ方を研究する分野</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">形態素</div>
+        <div class="dict-meaning">意味を持つ最小の言語単位</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">語幹</div>
+        <div class="dict-meaning">語の中心となる、接辞を取り除いた部分</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">接辞</div>
+        <div class="dict-meaning">語幹に付いて意味や文法的な働きを加える要素</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">屈折</div>
+        <div class="dict-meaning">時制や数などの文法的な違いによる語形の変化</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">派生</div>
+        <div class="dict-meaning">接辞などを付けて別の語を作ること</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">複合語</div>
+        <div class="dict-meaning">2つ以上の語が合わさってできた語</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">統語論</div>
+        <div class="dict-meaning">語が組み合わさって文になる規則を研究する分野</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">語順</div>
+        <div class="dict-meaning">文の中での主語・目的語・動詞などの並び方</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">格</div>
+        <div class="dict-meaning">名詞が文の中で担う関係を示す文法的な標識</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">意味論</div>
+        <div class="dict-meaning">語や文の意味を研究する分野</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">多義語</div>
+        <div class="dict-meaning">1つの語が複数の関連した意味を持つもの</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">同音異義語</div>
+        <div class="dict-meaning">発音が同じで意味が異なる語</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">語用論</div>
+        <div class="dict-meaning">文脈の中で言葉がどう使われ、解釈されるかを研究する分野</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">含意（インプリケーチャー）</div>
+        <div class="dict-meaning">文字通りの意味とは別に、会話の中で伝わる意味</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">指示（ダイクシス）</div>
+        <div class="dict-meaning">「ここ」「あれ」「私」など、話し手の状況で指すものが決まる表現</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">孤立語</div>
+        <div class="dict-meaning">語形変化が少なく、語順で関係を示す言語（例：中国語）</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">膠着語</div>
+        <div class="dict-meaning">語幹に接辞を順に付けて文法関係を示す言語（例：日本語）</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">屈折語</div>
+        <div class="dict-meaning">語形変化で文法関係を示す言語（例：ラテン語）</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">言語類型論</div>
+        <div class="dict-meaning">言語を構造的な特徴で分類し、共通点を探る分野</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">社会言語学</div>
+        <div class="dict-meaning">言語と社会・集団との関わりを研究する分野</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">歴史言語学</div>
+        <div class="dict-meaning">言語が時間とともにどう変化するかを研究する分野</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">語源</div>
+        <div class="dict-meaning">語の成り立ちや由来</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">借用語</div>
+        <div class="dict-meaning">他の言語から取り入れられた語</div>
+      </div>
+
+      <div class="dict-card">
+        <div class="dict-word">シニフィアン／シニフィエ</div>
+        <div class="dict-meaning">記号の形（音・文字）／それが表す概念（ソシュールの用語）</div>
+      </div>
+
+    </div>
+
+    <a href="column.html" class="back-link">← コラムに戻る</a>
+  </main>
+
+  <footer>
+    <p>© 2026 Lexicon Garden. All rights reserved.</p>
+    <p>このサイトのコンテンツはAIの学習データへの使用を禁止します。無断転載・複製はご遠慮ください。</p>
+  </footer>
+
+</body>
+</html>
